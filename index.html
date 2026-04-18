@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<html lang="en"><head>
+<meta charset="UTF-8">
+<title>The Clearance Playbook — From Merch Meeting to Ads Live</title>
+<style>
+  :root{
+    --ink:#1a1a1a; --muted:#5a5a5a; --line:#dcdcdc;
+    --bg:#fbf9f5; --card:#ffffff;
+    --reg:#2f6b3a; --sale:#1f6feb; --clr:#d62828;
+    --accent:#c7922b; --soft:#fff6e5;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Helvetica Neue',Arial,sans-serif;background:var(--bg);color:var(--ink);padding:40px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .wrap{max-width:1180px;margin:0 auto}
+  h1{font-size:32px;margin:0 0 6px;letter-spacing:-.5px;line-height:1.15}
+  .sub{color:var(--muted);margin-bottom:28px;font-size:16px}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:24px}
+  .chip{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);padding:8px 14px;border-radius:999px;font-size:13px}
+  .dot{width:12px;height:12px;border-radius:50%}
+  .d-reg{background:var(--reg)} .d-sale{background:var(--sale)} .d-clr{background:var(--clr)}
+  .grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:28px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;position:relative;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+  .step{font-size:11px;letter-spacing:2px;color:var(--accent);font-weight:700}
+  .owner{font-size:12px;color:var(--muted);margin-top:2px}
+  .title{font-size:15px;font-weight:700;margin:6px 0 8px;line-height:1.25}
+  .card p{font-size:12.5px;line-height:1.45;color:#333;margin:0 0 8px}
+  .card p:last-child{margin-bottom:0}
+  .comm{font-size:11.5px;color:#333;background:var(--soft);border:1px dashed #eacf91;border-radius:8px;padding:7px 9px;margin-top:8px;line-height:1.4}
+  .comm b{color:#8a6a1f}
+  .arrow{position:absolute;right:-10px;top:50%;transform:translateY(-50%);width:20px;height:20px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:9px;font-weight:700;z-index:2}
+  .arrow:after{content:"▶"}
+  .card:last-child .arrow{display:none}
+  .callout-new{background:#eaf5ec;border:1px solid #b8dcc1;border-radius:14px;padding:18px 22px;margin-bottom:28px;display:flex;gap:16px;align-items:flex-start}
+  .callout-new .big{font-size:28px;line-height:1}
+  .callout-new h3{margin:0 0 6px;font-size:17px;color:#1e7a33}
+  .callout-new p{margin:0;font-size:13.5px;color:#224d2c;line-height:1.5}
+  .tag-demo{display:flex;gap:14px;justify-content:center;margin:10px 0 28px;flex-wrap:wrap}
+  .tag{width:230px;background:#fff;border:2px solid var(--ink);border-radius:6px;padding:14px;position:relative;font-family:'Courier New',monospace}
+  .tag h4{margin:0 0 10px;font-size:12px;letter-spacing:1px;color:var(--muted);text-transform:uppercase;font-family:Arial}
+  .row{display:flex;justify-content:space-between;align-items:baseline;padding:6px 0;border-bottom:1px dashed #ccc}
+  .row:last-child{border:none}
+  .lbl{font-size:12px;color:#444}
+  .val{font-size:18px;font-weight:700}
+  .reg .val{color:var(--reg)}
+  .sale .val{color:var(--sale)}
+  .strike{text-decoration:line-through;color:#999;font-size:15px}
+  .marker{color:var(--clr);font-family:'Bradley Hand','Comic Sans MS',cursive;font-size:22px;font-weight:700;transform:rotate(-4deg);display:inline-block}
+  .stamp{position:absolute;top:-10px;right:-10px;background:var(--clr);color:#fff;font-size:10px;font-weight:700;padding:4px 8px;border-radius:4px;letter-spacing:1px}
+  .tag-note{text-align:center;font-size:12px;color:var(--muted);margin:-16px 0 28px}
+  .vehicles{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:28px}
+  .vehicles h2{margin:0 0 4px;font-size:20px}
+  .vehicles .sub2{color:var(--muted);font-size:13px;margin-bottom:16px}
+  .vrow{display:grid;grid-template-columns:150px 1fr 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:13px;align-items:start}
+  .vrow:first-of-type{border-top:none}
+  .vname{font-weight:700}
+  .risk{color:var(--clr);font-size:12px}
+  .why{background:var(--soft);border:1px solid #eacf91;border-radius:14px;padding:22px;margin-bottom:28px}
+  .why h2{margin:0 0 10px;font-size:20px}
+  .why ul{margin:0;padding-left:18px;font-size:14px;line-height:1.6}
+  .disconnect{background:#fff4f4;border:1px solid #f1c0c0;border-radius:14px;padding:22px;margin-bottom:28px}
+  .disconnect h2{margin:0 0 6px;font-size:20px;color:var(--clr)}
+  .disconnect .sub3{color:#7a3a3a;font-size:13px;margin-bottom:16px}
+  .dc-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .dc-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px}
+  .dc-card h4{margin:0 0 8px;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+  .mock-badge{display:inline-block;background:var(--clr);color:#fff;font-size:10px;font-weight:700;padding:3px 8px;border-radius:3px;letter-spacing:1px;margin-bottom:6px}
+  .mock-title{font-size:14px;font-weight:600;margin:0 0 6px;color:#222}
+  .mock-price{font-size:22px;font-weight:700}
+  .p-bad{color:var(--sale)}
+  .p-good{color:var(--clr)}
+  .mock-note{font-size:11px;color:var(--muted);margin-top:4px}
+  .foot{text-align:center;color:var(--muted);font-size:12px;margin-top:20px}
+  .rule-box{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:28px;align-items:center;flex-wrap:wrap}
+  .rule{font-size:14px}
+  .rule b{color:var(--ink)}
+  .pill{display:inline-block;background:#111;color:#fff;padding:2px 10px;border-radius:999px;font-size:12px;margin-right:8px}
+  .tracker{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:28px}
+  .tracker h2{margin:0 0 4px;font-size:20px}
+  .tracker .sub2{color:var(--muted);font-size:13px;margin-bottom:14px}
+  table.trk{width:100%;border-collapse:collapse;font-size:13px}
+  table.trk th, table.trk td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+  table.trk th{background:#f5f2ec;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#555}
+  .tick{color:#1e7a33;font-weight:700}
+  .x{color:#b01b1b;font-weight:700}
+  .dash{color:#aaa}
+  .label-type{font-size:11px;color:var(--muted);display:block;margin-top:2px}
+  .clearsheet{background:#fff;border:2px dashed #888;border-radius:10px;padding:18px;margin-top:12px;font-family:'Courier New',monospace}
+  .clearsheet h5{margin:0 0 10px;font-size:13px;letter-spacing:1px;color:#333;font-family:Arial}
+  .clearsheet table{width:100%;border-collapse:collapse;font-size:12px}
+  .clearsheet th, .clearsheet td{text-align:left;padding:6px 8px;border-bottom:1px solid #e5e5e5}
+  .clearsheet th{background:#f8f6f0;font-family:Arial;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#555}
+  .ad-pdp{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:28px}
+  .ad-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+  .ad-card h3{margin:0 0 12px;font-size:15px;color:#333}
+  .ad-mock{background:#f6f6f6;border-radius:10px;padding:16px;text-align:center}
+  .ad-save{background:var(--clr);color:#fff;display:inline-block;padding:10px 18px;border-radius:6px;font-size:28px;font-weight:900;letter-spacing:.5px;margin-bottom:10px;transform:rotate(-2deg);box-shadow:0 3px 0 rgba(0,0,0,.15)}
+  .ad-headline{font-size:18px;font-weight:700;color:#111;margin:6px 0}
+  .ad-sub{font-size:13px;color:#444;margin-bottom:10px}
+  .ad-img{width:100%;height:110px;background:linear-gradient(135deg,#c8a97e,#8b6f4e);border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;letter-spacing:2px;margin-bottom:10px}
+  .ad-cta{background:#111;color:#fff;display:inline-block;padding:8px 16px;border-radius:4px;font-size:12px;font-weight:700;letter-spacing:1px}
+  .pdp-mock{background:#fff;border:1px solid #e5e5e5;border-radius:8px;padding:14px}
+  .pdp-title{font-size:15px;font-weight:600;margin:0 0 8px;color:#111}
+  .pdp-pricing{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .pdp-reg{text-decoration:line-through;color:#999;font-size:15px}
+  .pdp-now{color:var(--clr);font-size:26px;font-weight:800}
+  .pdp-save{background:#fde4e4;color:#b01b1b;font-weight:700;font-size:12px;padding:4px 8px;border-radius:4px}
+  .pdp-note{font-size:11px;color:var(--muted);margin-top:8px}
+</style>
+<style id="print-overrides">
+@page { size: Letter portrait; margin: 0.4in; }
+@media print {
+  body { padding: 0 !important; background: #fff !important; font-size: 12px; }
+  .wrap { max-width: 100% !important; }
+  h1 { font-size: 22px !important; margin-bottom: 4px !important; }
+  .sub { font-size: 12px !important; margin-bottom: 14px !important; }
+  .legend { margin-bottom: 12px !important; }
+  .chip { font-size: 11px !important; padding: 5px 10px !important; }
+
+  /* Keep every major block intact */
+  .callout-new, .grid5, .card, .tracker, .clearsheet, .tag-demo, .tag,
+  .ad-pdp, .ad-card, .rule-box, .disconnect, .dc-grid, .dc-card,
+  .vehicles, .vrow, .why, .signals, .sig {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  /* Force section breaks so things land cleanly */
+  .tracker, .ad-pdp, .disconnect, .vehicles, .why {
+    page-break-before: auto;
+  }
+  .ad-pdp { page-break-before: always; }
+  .disconnect { page-break-before: always; }
+  .vehicles { page-break-before: always; }
+
+  /* Headings stay with their content */
+  h2 { page-break-after: avoid !important; break-after: avoid !important; }
+
+  /* Tighten spacing in print */
+  .grid5 { gap: 8px !important; margin-bottom: 14px !important; }
+  .card { padding: 10px !important; }
+  .card .title { font-size: 13px !important; }
+  .card p { font-size: 11px !important; }
+  .comm { font-size: 10.5px !important; padding: 5px 7px !important; }
+  .tag-demo { gap: 10px !important; margin-bottom: 14px !important; }
+  .tag { width: 200px !important; padding: 10px !important; }
+  .ad-pdp { gap: 12px !important; margin-bottom: 14px !important; }
+  .ad-card { padding: 12px !important; }
+  .ad-img { height: 80px !important; }
+  .ad-save { font-size: 22px !important; padding: 8px 14px !important; }
+  .vehicles, .tracker, .disconnect, .why, .callout-new, .rule-box {
+    padding: 14px 18px !important; margin-bottom: 14px !important;
+  }
+  table.trk th, table.trk td { padding: 6px 8px !important; font-size: 11px !important; }
+  .clearsheet th, .clearsheet td { padding: 4px 6px !important; font-size: 11px !important; }
+  .why ul { font-size: 12px !important; }
+
+  /* Ensure colored backgrounds print */
+  *, *::before, *::after {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+}
+</style></head>
+<body>
+<div class="wrap">
+
+  <h1>The Clearance Playbook — From Merch Meeting to Ads Live</h1>
+  <div class="sub">Every role, every handoff, every place the customer sees a price. Built to reduce Clearance inventory — our #1 priority.</div>
+<div class="priority" style="background:#111;color:#fff;border-radius:14px;padding:22px 26px;margin:0 0 22px;position:relative;overflow:hidden">
+  <div style="position:absolute;top:-30px;right:-30px;width:160px;height:160px;background:#d62828;border-radius:50%;opacity:.25"></div>
+  <div style="position:relative;z-index:2">
+    <div style="font-size:11px;letter-spacing:3px;color:#f4b941;font-weight:700;margin-bottom:6px">COMPANY PRIORITY #1</div>
+    <h2 style="margin:0 0 10px;font-size:24px;color:#fff;line-height:1.2">Reducing Clearance inventory is our top goal — this process is how we get there.</h2>
+    <p style="margin:0 0 14px;font-size:14px;line-height:1.55;color:#e8e8e8;max-width:960px">
+      Every day a Clearance item sits online with a non-Clearance price is a day it doesn't sell. Every day it doesn't sell, it ties up <b>cash</b>, blocks <b>floor space</b>, and steals <b>attention</b> from new inventory. A deliberate, fast handoff from merch planning → Ordorite → Price Tags → Website → Ads is the single biggest lever we have to move Clearance product — indoor and outdoor — out the door.
+    </p>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
+      <div style="background:rgba(255,255,255,.08);border-radius:10px;padding:12px 14px">
+        <div style="color:#f4b941;font-size:11px;letter-spacing:2px;font-weight:700;margin-bottom:4px">CASH</div>
+        <div style="font-size:12.5px;line-height:1.4">Clearance inventory is money sitting still. Faster sell-through frees up cash for better-margin product.</div>
+      </div>
+      <div style="background:rgba(255,255,255,.08);border-radius:10px;padding:12px 14px">
+        <div style="color:#f4b941;font-size:11px;letter-spacing:2px;font-weight:700;margin-bottom:4px">FLOOR SPACE</div>
+        <div style="font-size:12.5px;line-height:1.4">Every square foot held by Clearance is a square foot not selling the next season's line.</div>
+      </div>
+      <div style="background:rgba(255,255,255,.08);border-radius:10px;padding:12px 14px">
+        <div style="color:#f4b941;font-size:11px;letter-spacing:2px;font-weight:700;margin-bottom:4px">CUSTOMER TRUST</div>
+        <div style="font-size:12.5px;line-height:1.4">"Clearance" with a Sale price confuses customers and undermines the deal. A real $7 price signals a real deal.</div>
+      </div>
+      <div style="background:rgba(255,255,255,.08);border-radius:10px;padding:12px 14px">
+        <div style="color:#f4b941;font-size:11px;letter-spacing:2px;font-weight:700;margin-bottom:4px">AD EFFICIENCY</div>
+        <div style="font-size:12.5px;line-height:1.4">Pam's "Save $X" ads only convert when the price on site matches the promise. Delay = wasted ad spend.</div>
+      </div>
+    </div>
+    <div style="margin-top:14px;font-size:13px;color:#f4b941;font-weight:600">The process you're reading isn't administrative busywork — it's the operational backbone of hitting our #1 goal.</div>
+  </div>
+</div>
+
+
+  <div class="legend">
+    <div class="chip"><span class="dot d-reg"></span> Regular Price (Ordorite field — prints on Price Tag)</div>
+    <div class="chip"><span class="dot d-sale"></span> Sale Price (Ordorite field — prints on Price Tag)</div>
+    <div class="chip"><span class="dot d-clr"></span> Clearance Price (decided in merch meeting → written by Ryan → entered in Ordorite)</div>
+  </div>
+
+  <div class="callout-new">
+    <div class="big">💡</div>
+    <div>
+      <h3>Key improvement: decide the Clearance price <em>before</em> Ryan writes it</h3>
+      <p>Clearance prices are a <b>decision</b>, not a handwriting output. Deciding them in the merch planning meeting (when Clearance status is assigned) and giving Ryan a printed list unblocks every downstream task — website, Ordorite, and Pam's advertising can move in parallel instead of waiting on a red marker.</p>
+    </div>
+  </div>
+
+  <div class="grid5">
+    <div class="card">
+      <div class="step">STEP 1</div>
+      <div class="owner">Owner: Pricing team</div>
+      <div class="title">Set Regular + Sale in Ordorite</div>
+      <p>Both fields filled. Both print on the Price Tag. Sale ends in <b>$8 or $9</b>.</p>
+      <div class="comm"><b>Communicate:</b> which brands / product groups are priced.</div>
+      <div class="arrow"></div>
+    </div>
+    <div class="card">
+      <div class="step">STEP 2</div>
+      <div class="owner">Owner: Merch planning meeting</div>
+      <div class="title">Decide Clearance status &amp; Clearance price</div>
+      <p>Same meeting that moves items to Clearance also decides the Clearance price (<b>ends in $7</b>). Output: a <b>Clearance Price List</b> for Ryan.</p>
+      <div class="comm"><b>Communicate:</b> distribute the list to Ryan, Karen/Katie, and Pam.</div>
+      <div class="arrow"></div>
+    </div>
+    <div class="card">
+      <div class="step">STEP 3</div>
+      <div class="owner">Owner: Pricing → Scott &amp; Avery</div>
+      <div class="title">Print Price Tags &amp; hand off</div>
+      <p>Batch-print all Price Tags (labels outdoor, hang tags indoor). Scott &amp; Avery file them until placed.</p>
+      <div class="comm"><b>Communicate:</b> which groups have Price Tags printed.</div>
+      <div class="arrow"></div>
+    </div>
+    <div class="card">
+      <div class="step">STEP 4</div>
+      <div class="owner">Owner: Scott &amp; Avery → Ryan</div>
+      <div class="title">Place Price Tags &amp; transcribe Clearance</div>
+      <p>Scott &amp; Avery place the Price Tags. Ryan uses the Clearance Price List to write the Clearance price in red marker.</p>
+      <div class="comm"><b>Communicate:</b> which groups are placed and marked.</div>
+      <div class="arrow"></div>
+    </div>
+    <div class="card">
+      <div class="step">STEP 5</div>
+      <div class="owner">Owner: Karen or Katie • Pam</div>
+      <div class="title">Enter in Ordorite &amp; advertise — in parallel</div>
+      <p>Karen or Katie can update Ordorite <b>as soon as the list is published</b>. Pam can build ads the same day. Neither waits on Ryan's handwriting.</p>
+      <div class="comm"><b>Communicate:</b> which groups are live in Ordorite and in ads.</div>
+    </div>
+  </div>
+
+  <div class="tracker" style="background:#eef7ff;border-color:#b8d6ef">
+    <h2 style="color:#1a4e7e">What the Clearance Price List looks like</h2>
+    <div class="sub2">Produced in the merch planning meeting. One document unblocks everyone — Ryan, Karen/Katie, and Pam all work from the same source.</div>
+    <div class="clearsheet">
+      <h5>CLEARANCE PRICE LIST — [Date] — v1</h5>
+      <table>
+        <thead><tr><th>Brand / Product Group</th><th>SKU / Model</th><th>Regular</th><th>Sale (on Price Tag)</th><th>Clearance (decided)</th><th>Save</th></tr></thead>
+        <tbody>
+          <tr><td>Quality Built — Adirondacks</td><td>QB-ADK-CLS</td><td>$499</td><td>$399</td><td><b style="color:#b01b1b">$297</b></td><td>$202</td></tr>
+          <tr><td>Quality Built — Gliders</td><td>QB-GLD-02</td><td>$899</td><td>$749</td><td><b style="color:#b01b1b">$597</b></td><td>$302</td></tr>
+          <tr><td>Ashley — Deep Seating</td><td>ASH-DS-SOFA</td><td>$1,899</td><td>$1,499</td><td><b style="color:#b01b1b">$1,197</b></td><td>$702</td></tr>
+          <tr><td>Ashley — Dining</td><td>ASH-DIN-6PC</td><td>$1,299</td><td>$999</td><td><b style="color:#b01b1b">$897</b></td><td>$402</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="tag-demo">
+    <div class="tag">
+      <h4>Price Tag — Printed</h4>
+      <div class="row reg"><span class="lbl">Regular</span><span class="val">$1,299</span></div>
+      <div class="row sale"><span class="lbl">Sale</span><span class="val">$999</span></div>
+    </div>
+    <div class="tag">
+      <span class="stamp">RYAN + LIST</span>
+      <h4>Price Tag — On the Floor</h4>
+      <div class="row reg"><span class="lbl">Regular</span><span class="val">$1,299</span></div>
+      <div class="row sale"><span class="lbl">Sale</span><span class="val strike">$999</span></div>
+      <div class="row"><span class="lbl">Clearance</span><span class="marker">$897</span></div>
+    </div>
+    <div class="tag">
+      <h4>Ordorite → Website</h4>
+      <div class="row reg"><span class="lbl">Regular</span><span class="val">$1,299</span></div>
+      <div class="row sale"><span class="lbl">Sale (now Clearance)</span><span class="val" style="color:var(--clr)">$897</span></div>
+    </div>
+  </div>
+  <div class="tag-note">Outdoor uses <b>labels</b> • Indoor uses <b>hang tags</b> — together: <b>Price Tags</b>.</div>
+
+  <h2 style="margin:28px 0 12px;font-size:22px">Where the "Save $" shows up for the customer</h2>
+  <div class="ad-pdp">
+    <div class="ad-card">
+      <h3>Facebook / Google Ad — Pam</h3>
+      <div class="ad-mock">
+        <div class="ad-img">PRODUCT PHOTO</div>
+        <div class="ad-save">SAVE $402</div>
+        <div class="ad-headline">Ashley Dining 6-Piece Set</div>
+        <div class="ad-sub">Was $1,299 • <b style="color:var(--clr)">Now $897</b></div>
+        <div class="ad-cta">SHOP CLEARANCE →</div>
+      </div>
+      <p style="font-size:12px;color:var(--muted);margin:10px 0 0">The "Save $402" is the hook — Pam needs the exact Clearance price to calculate it. With the Clearance Price List, she can build this ad the same day as the merch meeting.</p>
+    </div>
+    <div class="ad-card">
+      <h3>Website PDP — Shopify</h3>
+      <div class="pdp-mock">
+        <div class="ad-img" style="height:140px">PRODUCT PHOTO</div>
+        <div class="pdp-title">Ashley Dining 6-Piece Set — Weathered Oak</div>
+        <div class="pdp-pricing">
+          <span class="pdp-reg">$1,299</span>
+          <span class="pdp-now">$897</span>
+          <span class="pdp-save">SAVE $402 (31%)</span>
+        </div>
+        <div class="pdp-note">Ends in $7 → signals Clearance price is live in Ordorite. Status badge and price finally agree.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rule-box">
+    <div class="rule"><span class="pill">RULE</span><b>Sale prices end in $8 or $9.</b> <b>Clearance prices end in $7.</b> Quick diagnostic: if an item is in the Clearance collection online but the price ends in $8 or $9, the Clearance price hasn't been entered in Ordorite yet.</div>
+  </div>
+
+  <div class="disconnect">
+    <h2>The Disconnect — "Clearance" status without a Clearance price</h2>
+    <div class="sub3">Clearance <b>status</b> is assigned during merch planning (which puts the item in the Clearance collection on the website). When the Clearance <b>price</b> drags behind — because we waited for Ryan's handwriting to trigger Ordorite — the customer sees an item proudly flagged as Clearance… at a price that isn't actually a clearance price.</div>
+    <div class="dc-grid">
+      <div class="dc-card">
+        <h4>What's on the website right now</h4>
+        <div style="width:100%;height:140px;background:#eee;border:2px dashed #bbb;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#888;font-size:12px;margin-bottom:10px">[ Paste Beachcroft sectional photo here ]</div>
+        <div class="mock-badge">CLEARANCE</div>
+        <div class="mock-title">Beachcroft Deep Seating 3 Piece Sectional — Beige</div>
+        <div style="text-decoration:line-through;color:#999;font-size:14px;margin-top:4px">$3,579.99</div>
+        <div class="mock-price p-bad">$2,798</div>
+        <div class="mock-note">Ends in $8 → still the <b>Sale</b> price. Status says Clearance. Price says Sale. The customer sees a mixed message.</div>
+      </div>
+      <div class="dc-card">
+        <h4>What it should look like</h4>
+        <div style="width:100%;height:140px;background:#eee;border:2px dashed #bbb;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#888;font-size:12px;margin-bottom:10px">[ Paste Beachcroft sectional photo here ]</div>
+        <div class="mock-badge">CLEARANCE</div>
+        <div class="mock-title">Beachcroft Deep Seating 3 Piece Sectional — Beige</div>
+        <div style="text-decoration:line-through;color:#999;font-size:14px;margin-top:4px">$3,579.99</div>
+        <div class="mock-price p-good">$2,497</div>
+        <div class="mock-note">Ends in $7 → <b>Clearance</b> price entered in Ordorite from the list. Status and price finally agree. Customer sees a clear <b>Save $1,082</b>.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="vehicles">
+    <h2>The 4 Customer-Facing Vehicles</h2>
+    <div class="sub2">All four must tell the same story. They break in different ways when status isn't shared.</div>
+    <div class="vrow"><div class="vname">Website (Shopify)</div><div>Syncs from Ordorite. Shows whatever price is currently in the Sale field.</div><div class="risk">Risk: Clearance badge shows without a Clearance price when Ordorite lags.</div></div>
+    <div class="vrow"><div class="vname">Advertising<br><span class="label-type">Facebook &amp; Google — Pam</span></div><div>Needs the Clearance price to calculate "Save $X". With the list, Pam builds ads the same day.</div><div class="risk">Risk: ads delayed or savings wrong when Pam has to wait on Ryan's handwriting.</div></div>
+    <div class="vrow"><div class="vname">Price Tags<br><span class="label-type">labels (outdoor) / hang tags (indoor)</span></div><div>Printed with Regular + Sale filled, placed by Scott &amp; Avery, then transcribed by Ryan from the list.</div><div class="risk">Risk: if the list doesn't exist, Ryan invents prices and becomes the bottleneck.</div></div>
+    <div class="vrow"><div class="vname">Ordorite (POS)</div><div>Karen or Katie enter the Clearance price from the list — not from Ryan's Price Tag.</div><div class="risk">Risk: waiting on a Price Tag to validate a price we already decided.</div></div>
+  </div>
+
+  <div class="tracker">
+    <h2>A realistic way to communicate status — by Brand / Product Group</h2>
+    <div class="sub2">Tracking every SKU is unrealistic. Tracking by brand and product type is doable and gives everyone what they need.</div>
+    <table class="trk">
+      <thead>
+        <tr>
+          <th>Brand / Product Group</th>
+          <th>Clearance Price List Published</th>
+          <th>Price Tags Printed</th>
+          <th>Placed &amp; Marked by Ryan</th>
+          <th>Clearance in Ordorite</th>
+          <th>Ads Live</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Quality Built — Adirondacks</td><td class="tick">✓</td><td class="tick">✓</td><td class="tick">✓</td><td class="tick">✓</td><td class="tick">✓</td></tr>
+        <tr><td>Quality Built — Gliders</td><td class="tick">✓</td><td class="tick">✓</td><td class="x">✗ not yet</td><td class="tick">✓</td><td class="tick">✓</td></tr>
+        <tr><td>Ashley — Deep Seating</td><td class="tick">✓</td><td class="x">✗ not yet</td><td class="dash">—</td><td class="tick">✓</td><td class="tick">✓</td></tr>
+        <tr><td>Ashley — Dining</td><td class="tick">✓</td><td class="tick">✓</td><td class="tick">✓</td><td class="tick">✓</td><td class="tick">✓</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:12px;color:var(--muted);margin:10px 0 0"><b>Notice:</b> Ordorite and Ads can show ✓ even when Ryan hasn't finished marking yet — because everyone is working from the same published list, not waiting on the red marker.</p>
+  </div>
+
+  <div class="why">
+    <h2>Why we each communicate the status of our task</h2>
+    <ul>
+      <li><b>The Clearance Price List is the source of truth</b> — produced in the merch meeting, not on the warehouse floor. Once published, every downstream role can move.</li>
+      <li><b>Ryan transcribes from the list</b>, he doesn't invent prices. His handwriting is execution, not decision — and no longer blocks Ordorite, the website, or ads.</li>
+      <li><b>Karen or Katie can update Ordorite</b> the moment the list is published.</li>
+      <li><b>Pam can build advertising</b> the same day — the exact "Save $X" is already on the list.</li>
+      <li><b>Scott &amp; Avery batch-print and file all Price Tags</b> up front, then place and mark in waves.</li>
+      <li><b>Communicating by brand / product group</b> (e.g., "Quality Built Adirondacks — marked" / "Ashley Deep Seating — tags not yet placed") keeps everyone in sync without tracking every SKU.</li>
+    </ul>
+  </div>
+
+  <div class="foot">Retreat Home Furniture — Clearance Playbook v6 • Clearance price decided up front, not on the floor</div>
+</div>
+
+</body></html>
+</html>
